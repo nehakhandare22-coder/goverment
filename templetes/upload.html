@@ -1,0 +1,18 @@
+<form method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    
+    <input type="text" name="document_name" placeholder="Document Name" required>
+
+    <select name="document_type">
+        <option value="PAN">Pan Card</option>
+        <option value="AADHAR">Aadhar Card</option>
+        <option value="PASSPORT">Passport</option>
+        <option value="MARKSHEET">Marksheet</option>
+        <option value="OTHER">Other</option>
+    </select>
+
+    <input type="file" name="document_file" required>
+
+    <button type="submit">Upload</button>
+</form>
+<a href="{% url 'dashboard' %}">Back to Dashboard</a>

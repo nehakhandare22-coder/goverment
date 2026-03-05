@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Secure Document Locker</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .dashboard {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            width: 400px;
+            margin: 20px auto;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .logout {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div>Secure Doc Locker</div>
+        <div>
+            Welcome, {{ request.user.username }} |
+            <a href="{% url 'logout' %}">Logout</a>
+        </div>
+    </div>
+
+    <!-- DASHBOARD CONTENT -->
+    <div class="dashboard">
+        <div class="card">
+            <h2>Welcome, {{ request.user.username }} 🎉</h2>
+            <p>Your documents are secure and accessible anytime.</p>
+
+            <br>
+            <a href="{% url 'upload_document' %}" class="btn">Upload Document</a>
+            <a href="{% url 'my_documents' %}" class="btn">Show my document</a>
+        </div>
+    </div>
+
+</body>
+</html>

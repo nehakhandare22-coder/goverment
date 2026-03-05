@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Secure Document Locker</title>
+    <style>
+        /* GENERAL */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #333;
+        }
+            
+        /* NAVBAR */
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 50px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .navbar ul li {
+            display: inline;
+            margin-left: 20px;
+        }
+
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+        }
+
+        .hero p {
+            width: 60%;
+            margin: 20px auto;
+            font-size: 18px;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            background: #3498db;
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            border-radius: 5px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid #3498db;
+            color: #3498db;
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .feature-box {
+            background: white;
+            margin: 15px auto;
+            padding: 20px;
+            width: 60%;
+            border-radius: 5px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+                /* POPUP BACKGROUND */
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        /* POPUP CARD */
+        .popup-card {
+            background: white;
+            padding: 30px;
+            width: 350px;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* CLOSE BUTTON */
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* FORM */
+        .popup-card input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .popup-card button {
+            width: 100%;
+            padding: 10px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .popup-card p {
+            margin-top: 15px;
+        }
+
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Secure Doc Locker</div>
+        <ul>
+            <li><button onclick="openLogin()">Login</button></li>
+            <li><button onclick="openRegister()">Register</button></li>
+        </ul>
+    </nav>
+
+<!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Secure & Share Government Documents</h1>
+        <p>
+            Store your Aadhaar, PAN, Passport, Marksheet and other
+            important documents digitally and share them securely with family members.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'register' %}" onclick="openRegister(); return false;" class="btn">Get Started</a>
+            <a href="{% url 'login_view' %}" onclick="openLogin(); return false;" class="btn btn-outline">Login</a>
+        </div>
+    </section>
+
+<!-- FEATURES -->
+    <section class="features">
+        <h2>Why Use This Platform?</h2>
+
+        <div class="feature-box">
+            <h3>🔐 Secure Storage</h3>
+            <p>Documents are stored securely and linked with Aadhaar-based identity.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>📁 Easy Access</h3>
+            <p>Access your documents anytime, anywhere using the internet.</p>
+        </div>
+
+        <div class="feature-box">
+            <h3>👨‍👩‍👧 Family Sharing</h3>
+            <p>Share documents safely with family members when required.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Secure Document Locker | Final Year Project</p>
+    </footer>
+<!-- REGISTER POPUP -->
+    <div class="popup" id="registerPopup">
+        <div class="popup-card">
+            
+            <span class="close" onclick="closePopups()">×</span>
+            <h2>Register</h2>
+
+            <form method="post" action="{% url 'register' %}">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="password" name="password1" placeholder="Password" required>
+                <input type="password" name="password2" placeholder="Confirm Password" required>
+                <input type="text" name="phone" placeholder="Enter phone number" required>
+                <input type="text" name="aadhaar_number" placeholder="Enter aadhaar_number">
+                <button type="submit">Register</button>
+            </form>
+
+            <p>
+                Already have an account?
+                <a href="#" onclick="switchToLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+<!-- LOGIN POPUP -->
+    <div class="popup" id="loginPopup">
+        <div class="popup-card">
+            <span class="close" onclick="closePopups()">×</span>
+            <h2>Login</h2>
+
+            <form method="post" action="{% url 'login_view' %}">
+                {% csrf_token %}
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+            </form>
+
+            <p>
+                Don’t have an account?
+                <a href="#" onclick="switchToRegister()">Register</a>
+            </p>
+        </div>
+    </div>
+    <script>
+        function openLogin(){
+            document.getElementById("loginPopup").style.display="flex";
+        }
+        function openRegister(){
+            document.getElementById("registerPopup").style.display="flex";
+        }
+        function closePopups(){
+            document.getElementById("loginPopup").style.display="none";
+            document.getElementById("registerPopup").style.display="none";
+        }
+        function switchToRegister(){
+            closePopups();
+            openRegister();
+        }
+        function switchToLogin(){
+            closePopups();
+            openLogin();
+
+
+        }
+        
+    </script>
+    {% if messages %}
+        <div style="color:red;">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+</body>
+</html>
